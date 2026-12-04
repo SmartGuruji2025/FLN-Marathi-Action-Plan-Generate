@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartGuruji FLN Marathi Action Plan Generator (Classes 4 to 10)</title>
+<style>
+/* =========================================================
+   SmartGuruji FLN MARATHI Action Plan Generator (Class 4-10)
+   Isolated Namespace: sgmarap26-
+   GitHub Pages & Blogger Compatible | Zero External Libraries
+   ========================================================= */
+body {
+  margin: 0;
+  padding: 0;
+  background: #f1f5f9;
+}
+
+#sgmarap26-root {
+  --sgm-navy: #0f172a;
+  --sgm-primary: #1d4ed8;
+  --sgm-accent: #4f46e5;
+  --sgm-green: #15803d;
+  --sgm-bg: #f8fafc;
+  --sgm-card: #ffffff;
+  --sgm-text: #1e293b;
+  --sgm-muted: #475569;
+  --sgm-border: #cbd5e1;
+  font-family: "Noto Sans Devanagari", "Nirmala UI", "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--sgm-text);
+  background: var(--sgm-bg);
+  padding: 18px;
+  line-height: 1.65;
+  box-sizing: border-box;
+  max-width: 1160px;
+  margin: 18px auto;
+  border-radius: 16px;
+}
+
+#sgmarap26-root * { box-sizing: border-box; }
+#sgmarap26-root h2, #sgmarap26-root h3, #sgmarap26-root h4 { margin: 0 0 10px; }
+
+/* HERO */
+#sgmarap26-root .sgmarap26-hero {
+  background: linear-gradient(135deg, var(--sgm-navy), var(--sgm-accent), var(--sgm-primary));
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 24px 18px;
+  text-align: center;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+#sgmarap26-root .sgmarap26-hero h2 { font-size: 1.7rem; color: #ffffff; margin-bottom: 6px; font-weight: 800; }
+#sgmarap26-root .sgmarap26-hero p { margin: 0; font-size: 1.05rem; opacity: 0.95; }
+#sgmarap26-root .sgmarap26-pills {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px;
+}
+#sgmarap26-root .sgmarap26-pill {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.32);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* PANELS */
+#sgmarap26-root .sgmarap26-panel {
+  background: var(--sgm-card);
+  border: 1px solid var(--sgm-border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 16px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+}
+#sgmarap26-root .sgmarap26-panel h3 {
+  font-size: 1.2rem;
+  color: var(--sgm-navy);
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+/* FORM GRID */
+#sgmarap26-root .sgmarap26-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+#sgmarap26-root .sgmarap26-field { display: flex; flex-direction: column; }
+#sgmarap26-root label { font-weight: 700; margin-bottom: 6px; color: var(--sgm-navy); font-size: 1rem; }
+#sgmarap26-root input, #sgmarap26-root select {
+  padding: 11px 13px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1rem;
+  background: #ffffff;
+  color: var(--sgm-text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#sgmarap26-root input:focus, #sgmarap26-root select:focus {
+  border-color: var(--sgm-primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+/* LO TABS */
+#sgmarap26-root .sgmarap26-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+#sgmarap26-root .sgmarap26-tab {
+  background: #f1f5f9;
+  color: var(--sgm-text);
+  border: 1.5px solid #cbd5e1;
+  padding: 10px 15px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.98rem;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+#sgmarap26-root .sgmarap26-tab:hover { background: #e2e8f0; }
+#sgmarap26-root .sgmarap26-tab.sgmarap26-active {
+  background: var(--sgm-primary);
+  color: #ffffff;
+  border-color: var(--sgm-primary);
+}
+#sgmarap26-root .sgmarap26-lo-note {
+  padding: 14px 16px;
+  background: #eff6ff;
+  border-left: 4px solid var(--sgm-primary);
+  border-radius: 8px;
+  margin-top: 14px;
+  font-size: 1rem;
+}
+
+/* BUTTONS */
+#sgmarap26-root .sgmarap26-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+#sgmarap26-root .sgmarap26-btn {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #ffffff;
+  font-family: inherit;
+  transition: opacity 0.2s, transform 0.1s;
+}
+#sgmarap26-root .sgmarap26-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+#sgmarap26-root .sgmarap26-btn-blue { background: var(--sgm-primary); }
+#sgmarap26-root .sgmarap26-btn-green { background: var(--sgm-green); }
+#sgmarap26-root .sgmarap26-btn-light { background: #e2e8f0; color: var(--sgm-text); }
+#sgmarap26-root .sgmarap26-hidden { display: none !important; }
+
+/* OUTPUT */
+#sgmarap26-root .sgmarap26-print-area {
+  margin-top: 22px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+#sgmarap26-root .sgmarap26-doc-header {
+  text-align: center;
+  border-bottom: 2.5px solid var(--sgm-navy);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+#sgmarap26-root .sgmarap26-doc-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  background: #f1f5f9;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-top: 14px;
+  text-align: left;
+}
+#sgmarap26-root .sgmarap26-strategy {
+  background: #f0fdf4;
+  border-left: 4px solid var(--sgm-green);
+  padding: 13px 15px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 1rem;
+}
+#sgmarap26-root .sgmarap26-table-wrap { overflow-x: auto; width: 100%; margin-top: 14px; }
+#sgmarap26-root table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 1rem; }
+#sgmarap26-root th, #sgmarap26-root td {
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+#sgmarap26-root th { background: var(--sgm-navy); color: #ffffff; font-weight: 700; }
+#sgmarap26-root tr:nth-child(even) { background: #f8fafc; }
+#sgmarap26-root .sgmarap26-badge {
+  display: inline-block;
+  background: #e0e7ff;
+  color: var(--sgm-accent);
+  border-radius: 16px;
+  padding: 3px 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+#sgmarap26-root .sgmarap26-ref-box {
+  margin-top: 22px;
+  padding: 16px 18px;
+  background: #f8fafc;
+  border: 1.5px dashed #94a3b8;
+  border-radius: 10px;
+}
+#sgmarap26-root .sgmarap26-ref-box ul { margin: 8px 0 0; padding-left: 22px; }
+#sgmarap26-root .sgmarap26-ref-box li { margin-bottom: 6px; font-size: 0.98rem; }
+#sgmarap26-root .sgmarap26-sign-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+#sgmarap26-root .sgmarap26-checklist { margin: 0; padding-left: 22px; font-size: 1rem; }
+#sgmarap26-root .sgmarap26-checklist li { margin-bottom: 7px; }
+
+@media (max-width: 768px) {
+  #sgmarap26-root { padding: 10px; margin: 8px auto; }
+  #sgmarap26-root .sgmarap26-hero h2 { font-size: 1.35rem; }
+  #sgmarap26-root .sgmarap26-sign-row { flex-direction: column; gap: 24px; }
+}
+@media print {
+  #sgmarap26-root .sgmarap26-no-print { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="sgmarap26-root">
+  <!-- HERO HEADER -->
+  <div class="sgmarap26-hero sgmarap26-no-print">
+    <h2>SmartGuruji — FLN मराठी कृती आराखडा जनरेटर</h2>
+    <p>विषय: मराठी • इयत्ता 4 थी ते 10 वी • दिवसनिहाय व LO आधारित क्रिया योजना</p>
+    <div class="sgmarap26-pills">
+      <span class="sgmarap26-pill">LO-1 ते LO-4 संपूर्ण कव्हरेज</span>
+      <span class="sgmarap26-pill">इयत्तानिहाय स्तरबद्ध कृती</span>
+      <span class="sgmarap26-pill">दिवस निवड (5 ते 30 दिवस)</span>
+      <span class="sgmarap26-pill">स्वच्छ A4 PDF प्रिंट</span>
+    </div>
+  </div>
+
+  <!-- STEP 1: INPUT DETAILS -->
+  <div class="sgmarap26-panel sgmarap26-no-print">
+    <h3>1. शाळा, शिक्षक, इयत्ता व कालावधी तपशील</h3>
+    <div class="sgmarap26-grid">
+      <div class="sgmarap26-field">
+        <label for="sgmarap26-school">शाळेचे नाव (School Name)</label>
+        <input type="text" id="sgmarap26-school" placeholder="उदा. सरकारी मराठी उच्च प्राथमिक शाळा">
+      </div>
+      <div class="sgmarap26-field">
+        <label for="sgmarap26-teacher">विषय शिक्षकाचे नाव (Subject Teacher)</label>
+        <input type="text" id="sgmarap26-teacher" placeholder="उदा. श्री. / सौ. शिक्षकाचे नाव">
+      </div>
+      <div class="sgmarap26-field">
+        <label for="sgmarap26-class">इयत्ता निवडा (Class 4 to 10)</label>
+        <select id="sgmarap26-class">
+          <option value="4">इयत्ता 4 थी</option>
+          <option value="5">इयत्ता 5 वी</option>
+          <option value="6" selected>इयत्ता 6 वी</option>
+          <option value="7">इयत्ता 7 वी</option>
+          <option value="8">इयत्ता 8 वी</option>
+          <option value="9">इयत्ता 9 वी</option>
+          <option value="10">इयत्ता 10 वी</option>
+        </select>
+      </div>
+      <div class="sgmarap26-field">
+        <label for="sgmarap26-days">दिवस निवडा (Select Days)</label>
+        <select id="sgmarap26-days">
+          <option value="5">5 दिवसांचा आराखडा</option>
+          <option value="10">10 दिवसांचा आराखडा</option>
+          <option value="15" selected>15 दिवसांचा आराखडा</option>
+          <option value="20">20 दिवसांचा आराखडा</option>
+          <option value="30">30 दिवसांचा आराखडा</option>
+        </select>
+      </div>
+      <div class="sgmarap26-field">
+        <label for="sgmarap26-from">कालावधी पासून (From Date)</label>
+        <input type="date" id="sgmarap26-from">
+      </div>
+      <div class="sgmarap26-field">
+        <label for="sgmarap26-to">कालावधी पर्यंत (To Date)</label>
+        <input type="date" id="sgmarap26-to">
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: LEARNING OUTCOME TABS -->
+  <div class="sgmarap26-panel sgmarap26-no-print">
+    <h3>2. अध्ययन निष्पत्ती (Learning Outcome) निवडा आणि कृती आराखडा तयार करा</h3>
+    <div id="sgmarap26-loTabs" class="sgmarap26-tabs"></div>
+    <div id="sgmarap26-loDesc" class="sgmarap26-lo-note">वरील टॅबमधून अध्ययन निष्पत्ती निवडा.</div>
+    <div class="sgmarap26-actions">
+      <button type="button" class="sgmarap26-btn sgmarap26-btn-blue" onclick="sgmarap26_generatePlan()">दिवसनिहाय कृती आराखडा तयार करा</button>
+      <button type="button" class="sgmarap26-btn sgmarap26-btn-green" onclick="sgmarap26_printPlan()">Print / Save Action Plan PDF</button>
+      <button type="button" class="sgmarap26-btn sgmarap26-btn-light" onclick="sgmarap26_reset()">रीसेट करा (Reset)</button>
+    </div>
+  </div>
+
+  <!-- OUTPUT AREA -->
+  <div id="sgmarap26-plan-wrap" class="sgmarap26-print-area sgmarap26-hidden">
+    <div id="sgmarap26-plan-content"></div>
+  </div>
+
+  <!-- TEACHER GUIDELINES -->
+  <div class="sgmarap26-panel sgmarap26-no-print">
+    <h3>3. FLN शिक्षकांसाठी मार्गदर्शक सूचना</h3>
+    <ul class="sgmarap26-checklist">
+      <li><b>गटनिहाय अध्यापन (Ability Grouping):</b> ज्या विद्यार्थ्यांनी अद्याप <b>LO-1</b> (मूलभूत वाचन) प्राप्त केलेले नाही, त्यांचे इयत्तेऐवजी त्यांच्या वाचन स्तरानुसार गट करून आधी LO-1 चा सराव घ्यावा.</li>
+      <li><b>क्रमबद्ध विकास:</b> विद्यार्थ्यांना टप्प्याटप्प्याने <b>LO-1 (वाचन पूर्वतयारी व वाचन)</b> &rarr; <b>LO-2 (आकलन व प्रश्नोत्तरे)</b> &rarr; <b>LO-3 (स्वतःहून 3-5 वाक्ये लेखन)</b> &rarr; <b>LO-4 (दैनंदिन मराठी संवाद)</b> या क्रमाने पुढे न्यावे.</li>
+      <li><b>दैनिक नोंद:</b> प्रत्येक दिवसानंतर विद्यार्थ्यांच्या प्रगतीची नोंद ठेवावी व अडचणी येणाऱ्या घटकांची पुनरावृत्ती घ्यावी.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* ---------- FORCE ENGLISH NUMERALS (0-9) ---------- */
+  function toEngNums(str) {
+    if (!str) return "";
+    const mr = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+    return String(str).replace(/[०-९]/g, m => mr.indexOf(m));
+  }
+
+  /* ---------- LEARNING OUTCOMES METADATA ---------- */
+  const LOs = {
+    lo1: {
+      short: "LO-1: मूलभूत वाचन (पायाभूत)",
+      title: "FLN LO-1: अक्षर, शब्द, साधी वाक्ये व छोटा परिच्छेद समजून वाचणे (पायाभूत सराव)",
+      stages: "टप्पे: अक्षर व बाराखडी स्तर -> शब्द स्तर -> वाक्य स्तर -> परिच्छेद वाचन स्तर",
+      goal: "ज्या विद्यार्थ्यांनी पहिली अध्ययन निष्पत्ती (LO-1) प्राप्त केलेली नाही, त्यांचा वाचन पाया भक्कम करणे."
+    },
+    lo2: {
+      short: "LO-2: आकलन व प्रश्नोत्तरे",
+      title: "FLN LO-2: वाचलेल्या विषयाला समजून घेऊन, प्रश्नांना उत्तर देणे (कोण, काय, कुठे, का).",
+      stages: "टप्पे: कोण? | काय? | कुठे? | का? | तोंडी व लेखी आकलन सराव",
+      goal: "मजकुरातील पात्रे, मुख्य घटना, ठिकाण व कारणमीमांसा समजून तोंडी व लेखी उत्तरे देण्याची क्षमता वाढवणे."
+    },
+    lo3: {
+      short: "LO-3: स्वतंत्र वाक्य लेखन",
+      title: "FLN LO-3: सोप्या वाक्यांना स्वतःहून लिहिणे (3-5 वाक्ये).",
+      stages: "टप्पे: 1 वाक्य निर्मिती -> चित्र वर्णन -> शब्द साखळी -> स्वतःहून 3-5 सुसंगत वाक्ये लेखन",
+      goal: "मनातील विचार योग्य व्याकरण, विरामचिन्हे व सुसंगत वाक्यरचनेत स्वतःहून लिहिण्याचा सराव देणे."
+    },
+    lo4: {
+      short: "LO-4: दैनंदिन संवाद व वापर",
+      title: "FLN LO-4: दैनंदिन जीवनात मराठी भाषेचा बोलण्यासाठी तसेच वापर करणे.",
+      stages: "टप्पे: शिष्टाचार व अभिवादन -> परिचित प्रसंग संवाद -> अनुभव कथन -> औपचारिक व प्रभावी संवाद",
+      goal: "दैनंदिन व्यवहार, शाळा, बाजार, प्रवास व सामाजिक प्रसंगांमध्ये आत्मविश्वासाने स्पष्ट मराठी बोलण्याची सवय लावणे."
+    }
+  };
+
+  const loKeys = ["lo1", "lo2", "lo3", "lo4"];
+
+  /* ---------- 15 DETAILED ACTIVITIES PER LO ---------- */
+  const activitiesDB = {
+    lo1: [
+      ["चित्र वाचन व पूर्वतयारी", "परिचित चित्रे (घर, शाळा, बाग) दाखवून चित्रांतील वस्तूंची नावे व कृती तोंडी सांगण्यास प्रोत्साहित करणे.", "चित्र कार्डे", "तोंडी ओळख"],
+      ["स्वर व व्यंजन उजळणी", "मराठी वर्णमालेतील स्वर व व्यंजनांची ओळख, स्पष्ट उच्चार व पाटी/फळ्यावर लेखन सराव घेणे.", "वर्णमाला तक्ता", "अक्षर ओळख"],
+      ["काना व वेलांटी सराव", "काना व पहिली-दुसरी वेलांटी असलेल्या अक्षरांचे व सोप्या शब्दांचे (काका, मामा, पिशी) वाचन घेणे.", "बाराखडी कार्डे", "उच्चार अचूकता"],
+      ["उकार, मात्रा व अनुस्वार", "पहिला-दुसरा उकार, एक-दोन मात्रा व अनुस्वार असलेले शब्द वाचन व श्रुतलेखन सराव.", "शब्दपट्ट्या", "मात्रा ज्ञान"],
+      ["दोन व तीन अक्षरी शब्द", "जोडाक्षर विरहित 2 व 3 अक्षरी साधे शब्द (घर, कमळ, बदक, गवत) अस्खलित वाचण्याचा सराव.", "फ्लॅशकार्ड्स", "वाचन गती"],
+      ["चार अक्षरी साधे शब्द", "अजगर, करवत, झटपट यांसारख्या 4 अक्षरी शब्दांचे गट करून सामूहिक व वैयक्तिक वाचन घेणे.", "शब्द तक्ता", "शब्द संग्रह"],
+      ["जोडाक्षरांची ओळख", "सोपे सजातीय व विजातीय जोडाक्षर शब्द (पक्का, शाळा, पुस्तक, अभ्यास) फोड करून वाचायला शिकवणे.", "जोडाक्षर कार्डे", "जोडाक्षर वाचन"],
+      ["चित्र व शब्द जोड्या", "चित्रे आणि त्यांचे मराठी शब्द यांच्या योग्य जोड्या लावून अर्थबोध तपासणे.", "कार्यपत्रिका", "अर्थबोध"],
+      ["3 शब्दांची साधी वाक्ये", "फळ्यावर 3 शब्दांची वाक्ये (उदा. 'राम आंबा खातो.') लिहून बोट ठेवून वाचन करवून घेणे.", "वाक्यपट्ट्या", "सलग वाचन"],
+      ["4-5 शब्दांची वाक्ये", "जोडाक्षर युक्त 4 ते 5 शब्दांची वाक्ये विरामचिन्हांकडे लक्ष देऊन वाचण्याचा सराव.", "पाठ्यपुस्तक", "विरामचिन्ह भान"],
+      ["कृतीयुक्त वाचन (वाचा व करा)", "चिठ्ठीवर लिहिलेल्या सोप्या सूचना ('दोन टाळ्या वाजवा', 'फळ्याजवळ जा') वाचून कृती करणे.", "सूचना चिठ्ठ्या", "आकलन तपासणी"],
+      ["3 ओळींचा परिच्छेद वाचन", "पाठ्यपुस्तकातील किंवा बालकथेतील 3 ओळींचा परिच्छेद जोडीने वाचण्याचा सराव.", "कथा कार्ड", "वाचन सातत्य"],
+      ["5 ओळींचा परिच्छेद वाचन", "5 ओळींचा सोपा उतारा स्पष्ट उच्चारात वाचून त्याचा सारांश तोंडी सांगणे.", "गोष्टीचे पुस्तक", "अर्थपूर्ण वाचन"],
+      ["1 मिनिट वाचन सराव", "तणावमुक्त वातावरणात 1 मिनिटात अचूक वाचलेल्या शब्दांची नोंद घेऊन वेग वाढवणे.", "स्टॉपवॉच व उतारा", "वाचन प्रवाहीपणा"],
+      ["LO-1 पायाभूत मूल्यांकन", "अक्षर, शब्द, वाक्य व परिच्छेद या 4 टप्प्यांवर आधारित वैयक्तिक तोंडी वाचन तपासणी.", "मूल्यांकन तक्ता", "LO-1 प्राप्ती"]
+    ],
+    lo2: [
+      ["'कोण?' (पात्र ओळख)", "लहान गोष्ट सांगून किंवा वाचून त्यातील मुख्य व्यक्ती किंवा प्राणी 'कोण' आहे ते शोधायला लावणे.", "गोष्टीचे पुस्तक", "पात्र ओळख"],
+      ["चित्रावरून 'कोण?' शोध", "बाजार किंवा शाळेचे चित्र दाखवून 'भाजी कोण विकत आहे?', 'पुस्तक कोण वाचत आहे?' असे प्रश्न विचारणे.", "चित्र तक्ता", "निरीक्षण शक्ती"],
+      ["'काय?' (मुख्य घटना)", "4 ओळींचा उतारा वाचून 'या उताऱ्यात नेमके काय घडले?' यावर वर्गात चर्चा घेणे.", "पाठ्यपुस्तक उतारा", "घटनेचे आकलन"],
+      ["कृती व घटना यादी", "गोष्टीतील पात्राने कोणकोणत्या कृती केल्या (काय केले) याची क्रमवार तोंडी यादी तयार करणे.", "फळा कार्य", "क्रमवार आकलन"],
+      ["'कुठे?' (स्थळ व संदर्भ)", "मजकूर वाचून ही घटना कोणत्या ठिकाणी घडली (जंगल, गाव, शाळा, नदीकाठ) ते अधोरेखित करणे.", "उतारा कार्ड", "स्थळ ओळख"],
+      ["परिसर व नकाशावरून 'कुठे?'", "शाळा, गाव किंवा सोप्या नकाशाच्या संदर्भाने 'कुठे' आधारित तोंडी प्रश्नोत्तरे घेणे.", "परिसर नकाशा", "संदर्भ ज्ञान"],
+      ["'का?' (कारणमीमांसा)", "'राजूने छत्री का घेतली?' यांसारख्या कारण-परिणाम (Cause & Effect) वाक्यांचा सराव घेणे.", "कारण-परिणाम कार्डे", "तार्किक विचार"],
+      ["गोष्टीतील 'का?' शोधणे", "पंचतंत्रातील कथा वाचून पात्राने विशिष्ट निर्णय का घेतला यावर गटचर्चा घडवून आणणे.", "कथा संग्रह", "अनुमान कौशल्य"],
+      ["4 रकाने शोध कार्यपत्रिका", "एक उतारा देऊन 'कोण, काय, कुठे, का' या 4 रकान्यांमध्ये अचूक उत्तरे भरून घेणे.", "4-रकाने कार्यपत्रिका", "सुसूत्र आकलन"],
+      ["बातमी व जाहिरात वाचन", "वर्तमानपत्रातील छोटी सकारात्मक बातमी वाचून त्यावर 4 WH प्रश्नांची उत्तरे शोधणे.", "वर्तमानपत्र कात्रण", "व्यावहारिक वाचन"],
+      ["जोडीने प्रश्न-उत्तर खेळ", "दोन विद्यार्थ्यांची जोडी करून एकाने उतारा वाचावा व दुसऱ्याने कोण, काय, कुठे, का प्रश्न विचारावेत.", "उतारा पट्ट्या", "सहकारी अध्ययन"],
+      ["स्वतः प्रश्न तयार करणे", "दिलेल्या परिच्छेदावर आधारित विद्यार्थ्यांना स्वतः 'कोण, काय, कुठे, का' चे 4 प्रश्न तयार करण्यास सांगणे.", "वही व पेन", "प्रश्न निर्मिती"],
+      ["अर्धी गोष्ट पूर्ण करणे", "अर्धी कथा वाचून दाखवून पुढे 'काय' घडेल आणि 'का' घडेल याचा तर्क मांडण्यास सांगणे.", "कथा कार्ड", "कल्पनाशक्ती"],
+      ["अपरिचित उतारा सराव", "पाठ्यपुस्तकाबाहेरील 5-6 ओळींचा नवीन उतारा देऊन 4 प्रश्नांची लेखी उत्तरे लिहून घेणे.", "अपरिचित उतारा", "लेखी आकलन"],
+      ["LO-2 आकलन मूल्यांकन", "नवीन उताऱ्यावर आधारित तोंडी व लेखी प्रश्नोत्तरांची (कोण, काय, कुठे, का) अंतिम तपासणी.", "मूल्यांकन नोंद", "LO-2 प्राप्ती"]
+    ],
+    lo3: [
+      ["वाक्यरचना ओळख (कर्ता-कर्म-क्रियापद)", "शब्दांची योग्य मांडणी करून अर्थपूर्ण वाक्य कसे बनते हे रंगीत शब्दकार्डांद्वारे समजावणे.", "शब्द कार्डे", "वाक्यरचना ज्ञान"],
+      ["विस्कळीत शब्दांपासून वाक्य", "दिलेले विस्कळीत शब्द (उदा. 'आहे / गोड / आंबा') योग्य क्रमाने लावून 1 वाक्य लिहिणे.", "फळा सराव", "शब्दक्रम अचूकता"],
+      ["माझी ओळख (3 वाक्ये)", "स्वतःचे नाव, इयत्ता व गावाबद्दल 3 सोपी वाक्ये स्वतःहून वहीत लिहिण्याचा सराव.", "वही लेखन", "स्वतंत्र सुरुवात"],
+      ["चित्र पाहून 3 वाक्ये", "शाळा, बाग किंवा पाऊस यांचे चित्र पाहून त्यावर 3 स्वतःची वाक्ये तयार करणे.", "चित्र कार्डे", "दृश्य लेखन"],
+      ["रिकाम्या जागांतून वाक्य निर्मिती", "संदर्भानुसार योग्य क्रियापद व नाम वापरून अपूर्ण वाक्ये स्वतःहून पूर्ण करणे.", "कार्यपत्रिका", "व्याकरण अचूकता"],
+      ["माझे कुटुंब (4 वाक्ये)", "कुटुंबातील व्यक्ती व त्यांच्याबद्दल 4 सोपी व अचूक वाक्ये लिहिणे.", "शब्द पेटी", "सुसंगत लेखन"],
+      ["शब्द-साखळीतून 4-5 वाक्ये", "दिलेले 5 शब्द (पाऊस, छत्री, शाळा, मित्र, आनंद) वापरून 4 ते 5 वाक्यांचा छोटा प्रसंग लिहिणे.", "शब्द यादी", "सृजनशीलता"],
+      ["विरामचिन्हांचा योग्य वापर", "वाक्य लिहिताना पूर्णविराम (.), प्रश्नचिन्ह (?) व स्वल्पविराम (,) यांचा अचूक वापर शिकवणे.", "विरामचिन्ह तक्ता", "लेखन शुद्धता"],
+      ["वाक्य विस्तार सराव", "'मुलगा खेळतो.' या साध्या वाक्याचा विस्तार करून 'लहान मुलगा मैदानावर चेंडू खेळतो.' असे लिहिणे.", "वाक्यपट्ट्या", "वाक्य समृद्धी"],
+      ["आवडता प्राणी / पक्षी (5 वाक्ये)", "आवडत्या प्राणी किंवा पक्ष्याबद्दल 5 स्वतंत्र वाक्ये स्वतःच्या शब्दांत लिहिणे.", "चित्र व वही", "वर्णन कौशल्य"],
+      ["दैनिक रोजनिशी (3-5 वाक्ये)", "आज शाळेत व घरी काय केले याची 3 ते 5 वाक्यांत रोजनिशी लिहिण्याची सवय लावणे.", "दैनिक वही", "नियमित लेखन"],
+      ["चित्रमालिका कथा लेखन", "4 क्रमवार चित्रे पाहून प्रत्येक चित्रासाठी 1-1 वाक्य असे 4 वाक्यांची छोटी गोष्ट लिहिणे.", "चित्रमालिका", "कथा क्रमवारी"],
+      ["माझा आवडता सण / सहल", "स्वतःच्या अनुभवावर आधारित आवडत्या सणाबद्दल किंवा सहलीबद्दल 5 वाक्ये लिहिणे.", "अनुभव कथन", "स्व-अभिव्यक्ती"],
+      ["जोडीने लेखन तपासणी", "विद्यार्थ्यांनी एकमेकांच्या वह्या तपासून शुद्धलेखन व वाक्यरचनेतील चुका सुधारणे.", "तपासणी यादी", "स्वयं-दुरुस्ती"],
+      ["LO-3 लेखन मूल्यांकन", "दिलेल्या परिचित विषयावर कोणतीही मदत न घेता स्वतःहून 3 ते 5 अचूक वाक्ये लिहिण्याची चाचणी.", "लेखन रुब्रिक", "LO-3 प्राप्ती"]
+    ],
+    lo4: [
+      ["शिष्टाचार व अभिवादन शब्द", "नमस्कार, सुप्रभात, धन्यवाद, कृपया, माफ करा या शब्दांचा दैनंदिन संवादात योग्य वापर शिकवणे.", "शिष्टाचार तक्ता", "नम्र संवाद"],
+      ["स्वतःचा परिचय (तोंडी)", "वर्गासमोर उभे राहून स्वतःबद्दल 5 ते 6 वाक्ये स्पष्ट व आत्मविश्वासाने मराठीत बोलणे.", "परिचय कार्ड", "आत्मविश्वास"],
+      ["वर्गातील गरजा व परवानगी", "'सर, मी आत येऊ का?', 'मला पाणी प्यायला जायचे आहे' यांसारखे योग्य संवाद सराव.", "वर्ग संवाद", "व्यावहारिक वापर"],
+      ["मित्रांशी दैनंदिन संवाद", "सुट्टी, खेळ किंवा आवडता विषय यावर दोन मित्रांनी वर्गात 2 मिनिटे मराठीत संवाद साधणे.", "जोडी उपक्रम", "सहज बोलणे"],
+      ["भूमिका अभिनय: आपला बाजार", "दुकानदार व ग्राहक बनून भाजीपाला किंवा साहित्य खरेदीचा प्रत्यक्ष संवाद सादर करणे.", "खोटे पैसे व वस्तू", "व्यवहार भाषा"],
+      ["भूमिका अभिनय: दवाखाना", "डॉक्टर व रुग्ण यांच्यातील लक्षणे सांगणे व सल्ला घेणे याचा संवाद सराव घेणे.", "संवाद पट्ट्या", "प्रसंगानुरूप भाषा"],
+      ["पत्ता व मार्ग विचारणे", "नवीन ठिकाणी अनोळखी व्यक्तीला नम्रपणे रस्ता किंवा पत्ता कसा विचारावा याचे सादरीकरण.", "गाव/शहर नकाशा", "सामाजिक संवाद"],
+      ["टेलिफोनवरील संवाद", "नातेवाईक, मित्र किंवा शिक्षकांशी फोनवर स्पष्ट व मोजक्या शब्दांत कसे बोलावे याचा सराव.", "खेळण्यातील फोन", "श्रवण व संभाषण"],
+      ["वस्तू दाखवून बोलणे (Show & Tell)", "कोणतीही एक वस्तू (पेन, पान, पुस्तक) हातात घेऊन तिच्याबद्दल 1 मिनिट सलग मराठीत बोलणे.", "दैनंदिन वस्तू", "उत्स्फूर्त बोलणे"],
+      ["अनुभव कथन (माझा आनंददायी दिवस)", "घरातील किंवा शाळेतील एखादा गमतीशीर अनुभव वर्गात सर्वांना सांगणे.", "गट वर्तुळ", "सलग अभिव्यक्ती"],
+      ["मुलाखत उपक्रम (वार्ताहर खेळ)", "एका विद्यार्थ्याने वार्ताहर बनून दुसऱ्या विद्यार्थ्याची छंद व अभ्यासावर 4-5 प्रश्नांत मुलाखत घेणे.", "प्रश्नावली", "प्रश्न-संवाद"],
+      ["भावना व मत व्यक्त करणे", "आनंद, आश्चर्य, खंत या भावना योग्य शब्दांत व सुरात कशा मांडाव्यात याचा सराव.", "भावना कार्डे", "भावनिक संवाद"],
+      ["औपचारिक तक्रार / विनंती संवाद", "पाणीपुरवठा, स्वच्छता किंवा शाळेतील मदतीसाठी अधिकाऱ्यांशी/मुख्याध्यापकांशी आदरार्थी बोलणे.", "प्रसंग चिठ्ठ्या", "औपचारिक भाषा"],
+      ["गटचर्चा (सोपे सामाजिक विषय)", "'झाडे लावा', 'स्वच्छ शाळा' यांसारख्या विषयावर गटात आपले मत ठामपणे मांडणे.", "विषय कार्डे", "वैचारिक संवाद"],
+      ["LO-4 संभाषण मूल्यांकन", "विद्यार्थी केवळ विचारल्यावर बोलतो की दैनंदिन जीवनात सहज मराठीचा वापर करतो याचे निरीक्षण.", "निरीक्षण तक्ता", "LO-4 प्राप्ती"]
+    ]
+  };
+
+  /* ---------- CLASS-WISE DIFFERENTIATION ---------- */
+  function getClassProfile(cls) {
+    if (cls <= 5) {
+      return {
+        level: "प्राथमिक स्तर (इयत्ता 4-5)",
+        strategy: "इयत्ता 4 थी व 5 वी साठी चित्रकार्डे, खेळ, गोष्टी व तोंडी सरावावर अधिक भर द्यावा. थेट माहिती शोधणे, 3-4 शब्दांची सोपी वाक्ये लिहिणे व परिचित प्रसंगांत संवाद साधणे यावर लक्ष केंद्रित करावे.",
+        adaptNote: "साधे शब्द, मोठी अक्षरे, चित्रांचा आधार व थेट प्रश्न वापरावेत."
+      };
+    } else if (cls <= 8) {
+      return {
+        level: "उच्च प्राथमिक स्तर (इयत्ता 6-8)",
+        strategy: "इयत्ता 6 वी ते 8 वी साठी स्तरनिहाय गट (Ability Grouping) करून पाठ्यपुस्तकातील उतारे, बातम्या, जोडीने वाचन, 4-5 वाक्यांचे अनुभव लेखन व मुलाखत यांसारख्या कृती घ्याव्यात.",
+        adaptNote: "पाठ्यपुस्तक संदर्भ, बातम्यांचे कात्रण, अनुमान प्रश्न व गटकार्य घ्यावे."
+      };
+    } else {
+      return {
+        level: "माध्यमिक स्तर (इयत्ता 9-10)",
+        strategy: "इयत्ता 9 वी व 10 वी च्या विद्यार्थ्यांसाठी आदरपूर्वक व वेगवान उपचारात्मक सत्रे घ्यावीत. सखोल कारणमीमांसा ('का?'), प्रभावी 5 वाक्यांत स्वमत लेखन आणि औपचारिक संवाद यावर भर द्यावा.",
+        adaptNote: "वैचारिक उतारे, संपादकीय लेख, स्वमत लेखन व औपचारिक संवाद प्रसंग वापरावेत."
+      };
+    }
+  }
+
+  let selectedLO = "all";
+
+  /* ---------- INIT LO TABS ---------- */
+  function initTabs() {
+    const container = document.getElementById("sgmarap26-loTabs");
+    let html = `<button type="button" class="sgmarap26-tab sgmarap26-active" data-lo="all" onclick="sgmarap26_selectLO('all')">सर्व अध्ययन निष्पत्ती (LO-1 ते LO-4)</button>`;
+    loKeys.forEach(k => {
+      html += `<button type="button" class="sgmarap26-tab" data-lo="${k}" onclick="sgmarap26_selectLO('${k}')">${LOs[k].short}</button>`;
+    });
+    container.innerHTML = html;
+    sgmarap26_selectLO("all");
+  }
+
+  window.sgmarap26_selectLO = function(lo) {
+    selectedLO = lo;
+    document.querySelectorAll("#sgmarap26-loTabs .sgmarap26-tab").forEach(btn => {
+      btn.classList.toggle("sgmarap26-active", btn.getAttribute("data-lo") === lo);
+    });
+    const descBox = document.getElementById("sgmarap26-loDesc");
+    if (lo === "all") {
+      descBox.innerHTML = `<b>एकत्रित कृती आराखडा (LO-1 ते LO-4):</b> निवडलेल्या दिवसांचे योग्य विभाजन करून मूलभूत वाचन (LO-1), आकलन व प्रश्नोत्तरे (LO-2), स्वतंत्र वाक्य लेखन (LO-3) आणि दैनंदिन संवाद (LO-4) या चारही निष्पत्तींचा समावेश केला जाईल.`;
+    } else {
+      descBox.innerHTML = `<b>${toEngNums(LOs[lo].title)}</b><br><span style="color:#475569;font-size:0.95rem;"><b>टप्पे:</b> ${toEngNums(LOs[lo].stages)}<br><b>उद्दिष्ट:</b> ${toEngNums(LOs[lo].goal)}</span>`;
+    }
+  };
+
+  /* ---------- BUILD DAY-WISE LIST FOR SELECTED DAYS ---------- */
+  function buildDayList(loKey, totalDays) {
+    const base = activitiesDB[loKey];
+    const result = [];
+    const extraActs = [
+      ["उपचारात्मक उजळणी सराव", "मागील दिवसांत अडचणी आलेल्या घटकांची लहान गटात शिक्षकांच्या मार्गदर्शनाखाली पुनरावृत्ती.", "कार्यपुस्तिका व कार्डे", "अडचण निवारण"],
+      ["सहकारी अध्ययन (Peer Learning)", "प्रगत विद्यार्थ्यांसोबत FLN विद्यार्थ्यांच्या जोड्या करून वाचन, लेखन व संवादाचा सराव घेणे.", "जोडी कार्यपत्रिका", "परस्पर सहकार्य"],
+      ["भाषिक खेळ व आनंददायी सराव", "शब्द भेंड्या, बिंगो, भूमिका अभिनय यांसारख्या खेळांतून अध्ययन निष्पत्ती दृढ करणे.", "फ्लॅशकार्ड्स व साधने", "सक्रिय सहभाग"],
+      ["वैयक्तिक प्रगती तपासणी", "प्रत्येक विद्यार्थ्याचे स्वतंत्र निरीक्षण करून वैयक्तिक प्रगती नोंदवहीत नोंद ठेवणे.", "प्रगती नोंदवही", "सातत्यपूर्ण मूल्यमापन"],
+      ["एकत्रित सराव व दृढीकरण", "तोंडी व लेखी दोन्ही कौशल्यांचा एकत्रित सराव घेऊन पुढील टप्प्यासाठी तयारी करणे.", "सराव पत्रिका", "क्षमता दृढीकरण"]
+    ];
+
+    for (let i = 0; i < totalDays; i++) {
+      if (i < base.length) {
+        result.push({ lo: loKey, act: base[i] });
+      } else {
+        const cycleIdx = (i - base.length) % extraActs.length;
+        result.push({ lo: loKey, act: extraActs[cycleIdx] });
+      }
+    }
+    return result;
+  }
+
+  /* ---------- GENERATE ACTION PLAN ---------- */
+  window.sgmarap26_generatePlan = function() {
+    const school = toEngNums(document.getElementById("sgmarap26-school").value.trim()) || "सरकारी मराठी उच्च प्राथमिक शाळा";
+    const teacher = toEngNums(document.getElementById("sgmarap26-teacher").value.trim()) || "विषय शिक्षक";
+    const cls = parseInt(document.getElementById("sgmarap26-class").value, 10);
+    const totalDays = parseInt(document.getElementById("sgmarap26-days").value, 10);
+    const fromDate = toEngNums(document.getElementById("sgmarap26-from").value) || "____-__-__";
+    const toDate = toEngNums(document.getElementById("sgmarap26-to").value) || "____-__-__";
+
+    const profile = getClassProfile(cls);
+    let planRows = [];
+
+    if (selectedLO === "all") {
+      const baseCount = Math.floor(totalDays / 4);
+      let remainder = totalDays % 4;
+      loKeys.forEach(k => {
+        let countForLO = baseCount + (remainder > 0 ? 1 : 0);
+        if (remainder > 0) remainder--;
+        if (countForLO > 0) {
+          planRows = planRows.concat(buildDayList(k, countForLO));
+        }
+      });
+    } else {
+      planRows = buildDayList(selectedLO, totalDays);
+    }
+
+    const loHeadingText = selectedLO === "all"
+      ? "सर्व FLN अध्ययन निष्पत्ती (LO-1 ते LO-4)"
+      : LOs[selectedLO].title;
+
+    let html = `
+      <div class="sgmarap26-doc-header">
+        <h2 style="color:#0f172a; margin:0; font-size:1.5rem;">FLN मराठी दिवसनिहाय कृती आराखडा (${totalDays} दिवस)</h2>
+        <h3 style="margin:6px 0 0; color:#334155; font-size:1.2rem;">${school}</h3>
+        <div class="sgmarap26-doc-meta">
+          <div><b>विषय:</b> मराठी (FLN)</div>
+          <div><b>इयत्ता:</b> इयत्ता ${cls} (${profile.level})</div>
+          <div><b>विषय शिक्षक:</b> ${teacher}</div>
+          <div><b>कालावधी:</b> ${fromDate} ते ${toDate} (${totalDays} दिवस)</div>
+        </div>
+      </div>
+
+      <div class="sgmarap26-strategy">
+        <b>लक्ष्य अध्ययन निष्पत्ती:</b> ${toEngNums(loHeadingText)}<br>
+        <b>इयत्ता ${cls} साठी अध्यापन धोरण:</b> ${toEngNums(profile.strategy)}
+      </div>
+
+      <div class="sgmarap26-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:10%; text-align:center;">दिवस</th>
+              <th style="width:17%;">अध्ययन निष्पत्ती</th>
+              <th style="width:21%;">कृतीचे नाव</th>
+              <th style="width:34%;">सविस्तर अंमलबजावणी (इयत्ता ${cls})</th>
+              <th style="width:18%;">साहित्य व मूल्यांकन</th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+
+    planRows.forEach((item, idx) => {
+      const loLabel = item.lo.toUpperCase().replace("LO", "LO-");
+      const act = item.act;
+      html += `
+        <tr>
+          <td style="text-align:center; font-weight:700;">Day ${idx + 1}</td>
+          <td><span class="sgmarap26-badge">${loLabel}</span><br><span style="font-size:0.86rem; color:#475569;">${toEngNums(LOs[item.lo].short.split(": ")[1])}</span></td>
+          <td><b>${toEngNums(act[0])}</b></td>
+          <td>${toEngNums(act[1])}<br><span style="font-size:0.85rem; color:#475569;"><i>इयत्ता ${cls} स्तर टीप: ${toEngNums(profile.adaptNote)}</i></span></td>
+          <td><b>साहित्य:</b> ${toEngNums(act[2])}<br><b>मूल्यांकन:</b> ${toEngNums(act[3])}</td>
+        </tr>
+      `;
+    });
+
+    html += `
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sgmarap26-ref-box">
+        <h4 style="margin:0 0 8px; color:#0f172a; font-size:1.05rem;">संदर्भ साहित्य, शैक्षणिक पुस्तके व अध्यापन साधने (TLM)</h4>
+        <ul>
+          <li><b>क्रमिक पाठ्यपुस्तके:</b> इयत्ता ${cls} चे राज्य अभ्यासक्रम मराठी पाठ्यपुस्तक (KTBS / बालभारती) व पूरक वाचन पुस्तिका.</li>
+          <li><b>बालसाहित्य व कथा पुस्तके:</b> पंचतंत्र, इसापनीती, साने गुरुजींच्या कथा, प्रथम बुक्स (StoryWeaver स्तर 1 व 2) आणि निपुण भारत FLN मराठी कार्यपुस्तिका.</li>
+          <li><b>अध्यापन साधने (TLM):</b> मराठी वर्णमाला व बाराखडी तक्ते, जोडाक्षर शब्दपट्ट्या, 'कोण-काय-कुठे-का' शोध कार्यपत्रिका, चित्रमालिका कार्डे व संवाद चिठ्ठ्या.</li>
+          <li><b>डिजिटल साधने:</b> दीक्षा ॲप (DIKSHA App) वरील मराठी FLN ऑडिओ-व्हिडिओ साहित्य आणि SmartGuruji उपचारात्मक सराव साहित्य.</li>
+        </ul>
+      </div>
+
+      <div class="sgmarap26-sign-row">
+        <div>दिनांक: ${fromDate}</div>
+        <div>विषय शिक्षकाची स्वाक्षरी</div>
+        <div>मुख्याध्यापकाची स्वाक्षरी</div>
+      </div>
+    `;
+
+    document.getElementById("sgmarap26-plan-content").innerHTML = toEngNums(html);
+    const wrap = document.getElementById("sgmarap26-plan-wrap");
+    wrap.classList.remove("sgmarap26-hidden");
+    wrap.scrollIntoView({ behavior: "smooth" });
+  };
+
+  /* ---------- RESET ---------- */
+  window.sgmarap26_reset = function() {
+    document.getElementById("sgmarap26-school").value = "";
+    document.getElementById("sgmarap26-teacher").value = "";
+    document.getElementById("sgmarap26-class").value = "6";
+    document.getElementById("sgmarap26-days").value = "15";
+    document.getElementById("sgmarap26-from").value = "";
+    document.getElementById("sgmarap26-to").value = "";
+    document.getElementById("sgmarap26-plan-content").innerHTML = "";
+    document.getElementById("sgmarap26-plan-wrap").classList.add("sgmarap26-hidden");
+    sgmarap26_selectLO("all");
+  };
+
+  /* ---------- CLEAN A4 PDF PRINT (IFRAME ISOLATION) ---------- */
+  window.sgmarap26_printPlan = function() {
+    const wrap = document.getElementById("sgmarap26-plan-wrap");
+    if (!wrap || wrap.classList.contains("sgmarap26-hidden") || !wrap.innerText.trim()) {
+      alert("कृपया आधी कृती आराखडा तयार करा.");
+      return;
+    }
+
+    const content = document.getElementById("sgmarap26-plan-content").innerHTML;
+    const iframe = document.createElement("iframe");
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    document.body.appendChild(iframe);
+
+    const win = iframe.contentWindow;
+    win.document.open();
+    win.document.write(`
+      <!DOCTYPE html>
+      <html lang="mr">
+      <head>
+        <meta charset="UTF-8">
+        <title>SmartGuruji - FLN Marathi Action Plan</title>
+        <style>
+          html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          body { font-family: "Noto Sans Devanagari", "Nirmala UI", "Segoe UI", Arial, sans-serif; color: #1e293b; line-height: 1.55; margin: 0; padding: 10px; background: #fff; }
+          * { box-sizing: border-box; }
+          .sgmarap26-doc-header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 14px; }
+          .sgmarap26-doc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f1f5f9 !important; padding: 10px; border-radius: 6px; font-size: 13px; margin-top: 10px; text-align: left; }
+          .sgmarap26-strategy { background: #f0fdf4 !important; border-left: 4px solid #15803d; padding: 10px 12px; border-radius: 4px; margin-bottom: 14px; font-size: 13px; }
+          table { width: 100%; border-collapse: collapse; font-size: 12.5px; page-break-inside: auto; }
+          tr { page-break-inside: avoid; page-break-after: auto; }
+          thead { display: table-header-group; }
+          th, td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; vertical-align: top; }
+          th { background: #0f172a !important; color: #ffffff !important; }
+          tr:nth-child(even) td { background: #f8fafc !important; }
+          .sgmarap26-badge { display: inline-block; background: #e0e7ff !important; color: #4f46e5 !important; border-radius: 12px; padding: 2px 7px; font-size: 11px; font-weight: 700; }
+          .sgmarap26-ref-box { margin-top: 16px; padding: 12px; background: #f8fafc !important; border: 1px dashed #94a3b8; border-radius: 6px; font-size: 12.5px; page-break-inside: avoid; }
+          .sgmarap26-ref-box ul { margin: 6px 0 0; padding-left: 18px; }
+          .sgmarap26-sign-row { display: flex; justify-content: space-between; margin-top: 34px; font-weight: 700; font-size: 13px; page-break-inside: avoid; }
+          .sgmarap26-watermark { position: fixed; right: 16px; bottom: 10px; font-size: 14px; font-weight: 800; color: #64748b; opacity: 0.35; font-style: italic; z-index: 9999; font-family: Arial, sans-serif; }
+          @page { size: A4; margin: 14mm; }
+        </style>
+      </head>
+      <body>
+        <div class="sgmarap26-watermark">SmartGuruji</div>
+        ${content}
+      </body>
+      </html>
+    `);
+    win.document.close();
+
+    setTimeout(() => {
+      win.focus();
+      win.print();
+      setTimeout(() => { document.body.removeChild(iframe); }, 1500);
+    }, 600);
+  };
+
+  initTabs();
+})();
+</script>
+</body>
+</html>
